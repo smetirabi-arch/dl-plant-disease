@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.streamlit/secrets.toml
+k8s/secret.yaml
+.env

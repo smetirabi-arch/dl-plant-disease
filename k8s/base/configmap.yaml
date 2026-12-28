@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: plant-config
+data:
+  API_URL: "http://api:8000"      # used by the web pods
+  API_ROOT_PATH: "/api"           # the gateway serves the API under /api
+  ALLOWED_ORIGINS: "*"

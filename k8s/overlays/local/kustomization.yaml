@@ -1,0 +1,12 @@
+# Local cluster (Docker Desktop, kind, minikube) using images built on your own machine.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: ghcr.io/smetirabi-arch/plant-disease-api
+    newName: plant-disease-api
+    newTag: local
+  - name: ghcr.io/smetirabi-arch/plant-disease-web
+    newName: plant-disease-web
+    newTag: local

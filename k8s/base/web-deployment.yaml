@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels: {app: web}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      containers:
+        - name: web
+          image: plant-disease-web
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8501}
+          envFrom:
+            - configMapRef: {name: plant-config}
+          env:
+            - name: KINDWISE_API_KEY          # optional second opinion, see secret.example.yaml
+              valueFrom:
+                secretKeyRef: {name: plant-secrets, key: KINDWISE_API_KEY, optional: true}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /_stcore/health, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false

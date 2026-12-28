@@ -1,0 +1,8 @@
+tensorflow-cpu==2.22.0
+numpy
+Pillow
+requests
+streamlit==1.68.0
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+python-multipart==0.0.36

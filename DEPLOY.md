@@ -22,16 +22,16 @@ Honest note: Streamlit Cloud runs one copy of your app and you cannot add replic
 ## Route A: permanent public link (about 15 minutes)
 
 1. Unzip `plant_disease_platform.zip`.
-2. Create an empty **public** repo on GitHub named `plant-disease-platform`, then in the folder:
+2. Create an empty **public** repo on GitHub named `plant-disease-app`, then in the folder:
    ```bash
    git init
    git add .
    git commit -m "Plant disease platform"
    git branch -M main
-   git remote add origin https://github.com/smetirabi-arch/plant-disease-platform.git
+   git remote add origin https://github.com/smetirabi-arch/plant-disease-app.git
    git push -u origin main
    ```
-3. On share.streamlit.io: **Create app**, repo `smetirabi-arch/plant-disease-platform`, branch `main`, main file `app.py`, **Advanced settings: Python 3.12**, then **Deploy**. The first build takes several minutes (TensorFlow).
+3. On share.streamlit.io: **Create app**, repo `smetirabi-arch/plant-disease-app`, branch `main`, main file `app.py`, **Advanced settings: Python 3.12**, then **Deploy**. The first build takes several minutes (TensorFlow).
 4. Check: open the link and upload `samples/sample_leaf.png`. You should see **Corn, Common rust, about 77 %**.
 
 If you already deployed `plant-disease-app` successfully, route A is done: you can keep that link.
@@ -78,8 +78,8 @@ You need a rented Ubuntu 22.04 or 24.04 server with **at least 4 GB RAM** (2 vCP
 ```bash
 ssh root@YOUR-SERVER-IP
 curl -fsSL https://get.docker.com | sh
-git clone https://github.com/smetirabi-arch/plant-disease-platform.git
-cd plant-disease-platform
+git clone https://github.com/smetirabi-arch/plant-disease-app.git
+cd plant-disease-app
 PUBLIC_PORT=80 docker compose up -d --build --scale api=2
 docker compose ps
 ```
@@ -95,7 +95,7 @@ Before making it public: the app accepts photo uploads (10 MB maximum) and has n
 
 ## Route D: Kubernetes (optional extra)
 
-Follow **README.md, section 5** (local cluster, `kubectl apply -k k8s/overlays/local`). To open it publicly, run `kubectl -n plant-disease port-forward svc/gateway 8080:8080` and then the same `cloudflared` command as in B+. Scale with `kubectl -n plant-disease scale deployment api --replicas=4`.
+Follow **docs/DEPLOYMENT.md, section 5** (local cluster, `kubectl apply -k k8s/overlays/local`). To open it publicly, run `kubectl -n plant-disease port-forward svc/gateway 8080:8080` and then the same `cloudflared` command as in B+. Scale with `kubectl -n plant-disease scale deployment api --replicas=4`.
 
 ---
 
